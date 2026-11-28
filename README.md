@@ -393,10 +393,16 @@ Sendify::stats();
 `updateConfig()` accepts `hibernationEnabled`, `idleTimeoutMs`, `wakeTimeoutMs`, `maxQrCycles`,
 `syncFullHistory`, `active`, `autoReconnect`, `maxReconnectAttempts` and `reconnectDelayMs`.
 
-API key roles: `read-only` reads status, history and stats; `operator` also sends, acts on messages
-and can call `wake()`; `admin` also manages the lifecycle, config, webhooks, templates, automations
+API key roles: `read-only` reads status, history, stats and the QR; `operator` also sends, acts on
+messages and can call `start()` and `wake()`; `admin` also manages the rest of the lifecycle
+(`stop`, `hibernate`, `logout`, `forceKill`, `pairingCode`), config, webhooks, templates, automations
 and profile. Reading the QR does not start anything: if the instance is asleep, `qr()` answers
 `qr: null` and `needsStart: true` until you call `start()`.
+
+An `operator` key is enough for an app that links its own number by QR (call `start()`, then poll
+`qr()` every few seconds and draw `qr` with any QR library until `Status()->connected()`), and it
+cannot unlink or reconfigure the instance. Keep that polling on your server: the API key must never
+reach the browser.
 
 Group IDs (`...@g.us`) come from `GET /api/management/instances/:id/groups`, which uses a panel
 session instead of an API key, so that endpoint is not part of this client.

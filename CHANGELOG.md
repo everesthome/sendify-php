@@ -8,6 +8,10 @@ Todos los cambios relevantes de `everesthome/sendify` se documentan aquí.
 
 - `Status::phone()` and `Status::pushName()` expose the WhatsApp number and profile name currently paired to the instance.
 
+### Changed
+
+- Docs: `start()` only needs an `operator` API key (sendify-service now allows it), so an app can link its own number by QR without an `admin` key.
+
 ## 1.1.0 - 2026-08-16
 
 - Al día con la API del servicio: `Status()` expone `reconnecting`, `connecting`,
